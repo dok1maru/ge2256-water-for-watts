@@ -6,6 +6,12 @@ Code and figures for our GE2256 group project report (Game Theory Applications t
 
 You do not need to run anything to see the results: the figures and the main numbers are on this page. The scripts are here so that every number in the report can be checked.
 
+## The three results in 20 seconds
+
+The curve is the value of future cooperation. Each horizontal line is what one side can gain by cheating today (its temptation). A side keeps the deal once the curve is above its line, so the threshold is the point where they meet.
+
+![Animation: the value of the future against each temptation](output/thresholds.gif)
+
 ## The question
 
 Kyrgyzstan (upstream) can keep water in the Toktogul reservoir in winter and release it in summer, when Kazakhstan and Uzbekistan (downstream) need it for irrigation. In exchange, the downstream countries deliver electricity or fuel in winter. No court can enforce this exchange, so each side is tempted to break it. We model it as a repeated Prisoner's Dilemma and ask when the exchange can be kept.
@@ -59,8 +65,9 @@ The full list of numbers is in [`output/numbers.txt`](output/numbers.txt).
 |---|---|
 | [`model.py`](model.py) | Turns the payoff data into c, b and e and computes the thresholds. Prints every number in Tables A1 and A2 and the other numbers quoted in the text. |
 | [`figure_a3.py`](figure_a3.py) | Draws Figure A3. |
+| [`animation.py`](animation.py) | Makes the animation above (`output/thresholds.gif` and `output/thresholds.mp4`). |
 | [`figures_a1_a2.tex`](figures_a1_a2.tex) | LaTeX source of Figures A1 and A2. |
-| [`output/`](output) | The results: the three figures and `numbers.txt`. |
+| [`output/`](output) | The results: the three figures, the animation and `numbers.txt`. |
 
 ## How to run
 
@@ -70,6 +77,7 @@ Python 3.8 or newer with `numpy` and `matplotlib`:
 pip install -r requirements.txt
 python model.py
 python figure_a3.py
+python animation.py      # also needs ffmpeg
 ```
 
 Figures A1 and A2 are drawn with LaTeX (packages `istgame` and `txfonts`):
