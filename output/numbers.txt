@@ -1,0 +1,24 @@
+Table A1. Stage game: payoffs (U, D) relative to (Release, Not pay)
+  Normal     (Store, Pay) = (6.80, 6.80)   (Store, Not pay) = (-9.8, 23.4)   (Release, Pay) = (16.60, -16.60)   (Release, Not pay) = (0, 0)
+  Low-water  (Store, Pay) = (9.45, 9.45)   (Store, Not pay) = (-47.7, 66.6)   (Release, Pay) = (57.15, -57.15)   (Release, Not pay) = (0, 0)
+
+Table A2. Calibration and critical discount factors (p = 0.25)
+                                   Normal   Low-water
+  cost to U, c                        9.8     47.7
+  benefit to D, b                    23.4     66.6
+  surplus, sigma = b - c             13.6     18.9
+  compensation, e = (b + c) / 2     16.60    57.15
+  upstream threshold                 0.57     0.86
+  downstream threshold               0.69     0.88
+  expected payoff per year, v = 7.46
+  Result 1, full cooperation: delta* = 0.88
+  Result 2, cooperation in normal years only: delta** = 0.76
+  benchmark with no low-water years (p = 0): 0.71
+  Result 3, six instalments: downstream threshold 0.56, upstream threshold if U keeps the water 0.86
+  check: the thresholds agree with a year-by-year sum of discounted payoffs
+
+Other numbers in the text
+  expected loss if the exchange fails in low-water years: 4.7 per year (32% of the expected surplus of 14.9)
+  trust needed for downstream to pay first, e/b, normal year: 0.71
+  trust needed for downstream to pay first, e/b, low-water year: 0.86
+  cost to upstream in a low-water year relative to a normal year: 4.9 times

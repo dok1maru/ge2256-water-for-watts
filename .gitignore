@@ -1,0 +1,4 @@
+__pycache__/
+*.aux
+*.log
+/figures_a1_a2.pdf

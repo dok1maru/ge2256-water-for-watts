@@ -1,0 +1,78 @@
+% Figures A1 and A2 of the report "Water for Watts" (GE2256 group project).
+% Compile with:  pdflatex figures_a1_a2.tex
+% Page 1: Figure A1, the exchange in one year.  Page 2: Figure A2, the game trees.
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{txfonts}                         % Times text and math (load after amsmath)
+\usepackage[a4paper,margin=2.54cm]{geometry}
+\usepackage{setspace,xcolor}
+\usepackage{istgame}                         % game trees (loads TikZ)
+\usetikzlibrary{calc}
+\definecolor{waterc}{HTML}{257DE0}
+\definecolor{energyc}{HTML}{F47230}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+% ---------------------------------------------------------------- Figure A1
+\begin{center}\setstretch{1.08}
+\begin{tikzpicture}[font=\small,
+  box/.style={draw, rounded corners=2pt, align=center, text width=3.9cm, minimum height=3.5cm, inner sep=5pt},
+  lab/.style={font=\footnotesize, align=center, text=black, inner sep=2.5pt}]
+\node[box] (U) at (0,0) {\textbf{Upstream, player $U$}\\ Kyrgyzstan\\[5pt] Toktogul reservoir and\\ hydropower plant\\[5pt] {\footnotesize Keeping water in winter\\ costs $c_s$ in lost power}};
+\node[box] (D) at (11.5,0) {\textbf{Downstream, player $D$}\\ Kazakhstan and Uzbekistan\\[5pt] Irrigated farmland\\[5pt] {\footnotesize Water in summer\\ is worth $b_s$}};
+\draw[-stealth, line width=1.3pt, energyc] ($(D.west)+(0,1.1)$) -- node[above, lab] {Winter: electricity or fuel, worth $e_s$} ($(U.east)+(0,1.1)$);
+\draw[-stealth, line width=1.3pt, waterc] ($(U.east)+(0,0.15)$) -- node[above, lab] {Summer: the stored water is released} ($(D.west)+(0,0.15)$);
+\draw[-stealth, line width=0.8pt, dashed, black!60] ($(U.east)+(0,-1.25)$) -- node[above, lab] {Without the exchange: water is released\\ in winter to produce power} ($(D.west)+(0,-1.25)$);
+\end{tikzpicture}
+\end{center}
+\clearpage
+
+% ---------------------------------------------------------------- Figure A2
+% Thick branches show the subgame-perfect equilibrium.
+\begin{center}\setstretch{1.43}   % line spacing of the report
+\begin{minipage}[t]{0.49\linewidth}\centering
+{\small (a) $D$ moves first}\\[2pt]
+\begin{istgame}[font=\small]
+\setistmathTF{0}{0}{1}
+\xtdistance{15mm}{38mm}
+\istroot(0){$D$}
+  \istb{Pay}[al]
+  \istb[very thick]{Not pay}[ar]
+\endist
+\xtdistance{15mm}{19mm}
+\istroot(1)(0-1)<180>{$U$}
+  \istb{Store}[al]{\begin{matrix}e_s-c_s\\ b_s-e_s\end{matrix}}
+  \istb[very thick]{Release}[ar]{\begin{matrix}e_s\\ -e_s\end{matrix}}
+\endist
+\istroot(2)(0-2)<0>{$U$}
+  \istb{Store}[al]{\begin{matrix}-c_s\\ b_s\end{matrix}}
+  \istb[very thick]{Release}[ar]{\begin{matrix}0\\ 0\end{matrix}}
+\endist
+\end{istgame}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering
+{\small (b) $U$ moves first}\\[2pt]
+\begin{istgame}[font=\small]
+\setistmathTF{0}{0}{1}
+\xtdistance{15mm}{38mm}
+\istroot(0){$U$}
+  \istb{Store}[al]
+  \istb[very thick]{Release}[ar]
+\endist
+\xtdistance{15mm}{19mm}
+\istroot(1)(0-1)<180>{$D$}
+  \istb{Pay}[al]{\begin{matrix}e_s-c_s\\ b_s-e_s\end{matrix}}
+  \istb[very thick]{Not pay}[ar]{\begin{matrix}-c_s\\ b_s\end{matrix}}
+\endist
+\istroot(2)(0-2)<0>{$D$}
+  \istb{Pay}[al]{\begin{matrix}e_s\\ -e_s\end{matrix}}
+  \istb[very thick]{Not pay}[ar]{\begin{matrix}0\\ 0\end{matrix}}
+\endist
+\end{istgame}
+\end{minipage}
+\end{center}
+
+\end{document}
